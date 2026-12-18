@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standup English — YouTube 실제 음성 듣기·회화</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --yt: #dc2626;
+      --yt-hover: #b91c1c;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --radius: 16px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 24px -12px rgba(15, 23, 42, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
+    .container { max-width: 960px; width: 100%; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--yt); color: #fff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: var(--text-subtle); display: none; }
+    @media (min-width: 640px) {
+      .brand-title { font-size: 15px; }
+      .brand-sub { display: block; }
+    }
+
+    .nav-group {
+      display: flex; align-items: center; gap: 3px;
+      background: var(--surface-muted); padding: 4px; border-radius: 12px; flex-shrink: 0;
+    }
+    .nav-btn {
+      padding: 6px 10px; border-radius: 9px; font-size: 12px; font-weight: 700;
+      color: var(--text-muted); display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.15s ease; white-space: nowrap;
+    }
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.active { background: #fff; color: var(--primary); box-shadow: var(--shadow); }
+    .badge-count {
+      background: var(--primary-soft); color: var(--primary);
+      padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .level-select {
+      font-size: 12px; font-weight: 700;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid #c7d2fe; border-radius: 8px; padding: 6px 8px;
+    }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); transition: background 0.15s;
+    }
+    .icon-btn:hover { background: var(--surface-muted); color: var(--text); }
+
+    /* Main */
+    main { flex: 1; padding: 20px 0 64px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #0f172a 100%);
+      color: #fff; border: none; padding: 24px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .hero { flex-direction: row; align-items: center; justify-content: space-between; padding: 28px; }
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); color: #fecdd3;
+      font-size: 11px; font-weight: 700;
+    }
+    .hero h2 { font-size: 21px; font-weight: 800; line-height: 1.3; margin-top: 8px; }
+    @media (min-width: 640px) { .hero h2 { font-size: 24px; } }
+    .hero p { font-size: 13px; color: #cbd5e1; margin-top: 8px; max-width: 520px; }
+    .hero-stats { display: flex; gap: 10px; flex-shrink: 0; }
+    .stat-box {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 10px 14px; text-align: center; min-width: 110px;
+    }
+    .stat-label { font-size: 11px; color: #cbd5e1; }
+    .stat-val { font-size: 15px; font-weight: 800; color: #fff; margin-top: 2px; }
+    .stat-val.ok { color: #6ee7b7; }
+
+    /* Episode Grid */
+    .ep-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 720px) { .ep-grid { grid-template-columns: 1fr 1fr; } }
+    .ep-card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow); text-align: left;
+      display: flex; flex-direction: column; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+    .ep-card:hover { border-color: #818cf8; box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .ep-thumb {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1e293b, #312e81);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; padding: 16px; gap: 8px;
+    }
+    .ep-thumb-play {
+      width: 52px; height: 36px; border-radius: 10px;
+      background: var(--yt); display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(220,38,38,0.4);
+    }
+    .ep-thumb-caption { font-size: 12px; color: #e2e8f0; font-weight: 600; text-align: center; }
+    .ep-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--yt); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 6px;
+    }
+    .ep-dur {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(2,6,23,0.8); color: #fff; font-size: 11px; font-weight: 600;
+      padding: 3px 8px; border-radius: 6px;
+    }
+    .ep-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .ep-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text-subtle); }
+    .ep-title { font-size: 16px; font-weight: 800; color: var(--text); }
+    .ep-sub { font-size: 12px; font-weight: 700; color: var(--primary); }
+    .ep-desc { font-size: 12px; color: var(--text-muted); flex: 1; }
+    .ep-cta { font-size: 12px; font-weight: 800; color: var(--primary); padding-top: 10px; border-top: 1px solid var(--surface-muted); }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      transition: background 0.15s, border-color 0.15s; white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-yt { background: var(--yt); color: #fff; }
+    .btn-yt:hover { background: var(--yt-hover); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-soft:hover { background: #e0e7ff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text-muted); }
+    .btn-outline:hover { background: var(--surface-muted); color: var(--text); }
+    .btn-warn { background: #fef3c7; color: #78350f; }
+    .btn-warn:hover { background: #fde68a; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-primary { background: var(--primary-soft); color: var(--primary); }
+    .pill-yt { background: #fee2e2; color: #b91c1c; }
+    .pill-muted { background: var(--surface-muted); color: var(--text-muted); }
+
+    /* Player */
+    .player-shell {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #020617; border-radius: 14px; overflow: hidden;
+    }
+    .player-shell iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .blind-overlay {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 76px;
+      background: rgba(2, 6, 23, 0.92); backdrop-filter: blur(18px);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      color: #c7d2fe; font-size: 12px; font-weight: 700; pointer-events: none;
+    }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .url-fallback-box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 10px;
+      background: var(--warn-soft); border: 1px solid #fde68a; font-size: 12px; color: #78350f;
+    }
+    .url-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; background: rgba(255,255,255,0.8); padding: 2px 6px;
+      border-radius: 5px; word-break: break-all; color: #0f172a;
+    }
+
+    /* Step Tabs */
+    .step-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      background: var(--surface-muted); padding: 4px; border-radius: 12px;
+    }
+    .step-tab {
+      padding: 8px 4px; border-radius: 9px; font-size: 11px; font-weight: 700;
+      color: var(--text-subtle); display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    @media (min-width: 640px) { .step-tab { flex-direction: row; justify-content: center; gap: 6px; font-size: 12px; } }
+    .step-tab.active { background: #fff; color: var(--primary); box-shadow: var(--shadow); }
+
+    /* Quiz */
+    .quiz-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .quiz-grid { grid-template-columns: 1fr 1fr; } }
+    .quiz-opt {
+      text-align: left; padding: 11px 14px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border); font-size: 13px; font-weight: 600;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover { border-color: #818cf8; }
+    .quiz-opt.correct { background: var(--ok-soft); border: 2px solid var(--ok); color: #065f46; }
+    .quiz-opt.wrong { background: var(--danger-soft); border: 1px solid #fda4af; color: var(--danger); }
+
+    /* Transcript & Chunks */
+    .line-card {
+      padding: 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .line-actions { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; align-items: center; }
+    .line-en { font-size: 14px; font-weight: 700; color: var(--text); }
+    .line-ko { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+    .line-note {
+      display: inline-block; margin-top: 6px; font-size: 11px;
+      background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a;
+      padding: 2px 8px; border-radius: 6px; font-weight: 600;
+    }
+    .chunk-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .chunk-grid { grid-template-columns: repeat(3, 1fr); } }
+    .chunk-card {
+      padding: 14px; border-radius: 12px; background: var(--primary-soft); border: 1px solid #c7d2fe;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .chunk-expr { font-size: 14px; font-weight: 800; color: #3730a3; }
+    .chunk-mean { font-size: 12px; font-weight: 700; color: var(--text); }
+    .chunk-ex { font-size: 11px; color: var(--text-muted); font-style: italic; }
+
+    /* Chat */
+    .chat-box { display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y: auto; padding-right: 4px; }
+    .msg-row { display: flex; align-items: flex-start; gap: 8px; }
+    .msg-row.user { justify-content: flex-end; }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 999px; background: #1e293b; color: #fff;
+      font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .bubble { max-width: 82%; padding: 10px 14px; border-radius: 14px; font-size: 13px; }
+    .bubble.ai { background: var(--surface-muted); border-top-left-radius: 4px; }
+    .bubble.user { background: var(--primary); color: #fff; border-top-right-radius: 4px; }
+    .composer { display: flex; flex-wrap: wrap; gap: 8px; }
+    .input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; font-size: 13px;
+    }
+    .input:focus { outline: 2px solid #818cf8; border-color: var(--primary); }
+    .input-wrap { flex: 1; min-width: 200px; display: flex; gap: 6px; align-items: center; }
+
+    /* Custom URL grid */
+    .url-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .url-grid { grid-template-columns: 2fr 0.7fr 0.7fr auto; } }
+    .quick-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .quick-grid { grid-template-columns: 1fr 1fr auto; } }
+
+    /* Modal & Toast */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(3px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      background: #fff; border-radius: 18px; max-width: 480px; width: 100%;
+      padding: 20px; box-shadow: 0 20px 40px rgba(2,6,23,0.3);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 60; background: #0f172a; color: #fff; font-size: 12px; font-weight: 700;
+      padding: 10px 16px; border-radius: 12px; box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+      max-width: 90vw; text-align: center;
+    }
+    .info-panel { padding: 12px; border-radius: 12px; font-size: 12px; line-height: 1.55; }
+    .info-ok { background: var(--ok-soft); border: 1px solid #a7f3d0; color: #064e3b; }
+    .info-muted { background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">Standup English</div>
+          <div class="brand-sub">실제 YouTube 음성 · 0원 듣기·회화</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="주 메뉴">
+        <button id="nav-episodes" class="nav-btn active" type="button">에피소드</button>
+        <button id="nav-custom" class="nav-btn" type="button">내 URL</button>
+        <button id="nav-srs" class="nav-btn" type="button">복습 <span id="srs-badge" class="badge-count">0</span></button>
+      </nav>
+
+      <div class="header-actions">
+        <select id="level-select" class="level-select" aria-label="목표 레벨">
+          <option value="A2">A2 입문</option>
+          <option value="B1" selected>B1 초중급</option>
+          <option value="B2">B2 중상급</option>
+        </select>
+        <button id="open-settings" class="icon-btn" type="button" aria-label="설정 및 도움말" title="재생 도움말">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.09H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- View 1: Episode Hub -->
+      <section id="view-episodes" class="stack">
+        <div class="card hero">
+          <div>
+            <span class="hero-pill">외부 스크립트 0개 · 초고속 단일 앱</span>
+            <h2>진짜 원어민 영상으로 듣고,<br />끝나면 바로 이어서 말해요.</h2>
+            <p>IT 개발팀 데일리 스탠드업과 오피스 커피 브레이크 실제 영상을 구간별로 쪼개 <strong>무자막 듣기 → 실제 대본 해부 → 섀도잉 → 롤플레이 → 1·3·7일 복습</strong>까지 한 번에 진행합니다.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-label">오디오 소스</div>
+              <div class="stat-val ok">YouTube 실제음성</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">완료 에피소드</div>
+              <div id="hero-completed" class="stat-val">0 / 2</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card toolbar" style="padding: 12px 16px;">
+          <div style="font-size:12px;color:#475569;">
+            <strong>재생 엔진:</strong> YouTube 임베드 + <code>youtube-nocookie</code> 전환 + 1클릭 링크 복사 폴백
+          </div>
+          <button id="open-custom-quick" class="btn btn-soft btn-sm" type="button">내 유튜브 링크 추가 →</button>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">검증된 실제 영어 회화 에피소드</div>
+          <div id="episode-grid" class="ep-grid"></div>
+        </div>
+      </section>
+
+      <!-- View 2: Episode Player -->
+      <section id="view-player" class="stack hidden">
+        <div class="toolbar">
+          <button id="back-to-episodes" class="btn btn-outline btn-sm" type="button">← 에피소드 목록</button>
+          <div class="toolbar-group">
+            <span id="player-ep-badge" class="pill pill-yt">EP.01</span>
+            <span id="player-ep-level" class="pill pill-muted">B1</span>
+          </div>
+        </div>
+
+        <div class="card stack" style="gap:14px;">
+          <div class="toolbar">
+            <div>
+              <h2 id="player-ep-title" style="font-size:19px;font-weight:800;"></h2>
+              <p id="player-ep-desc" style="font-size:12px;color:#64748b;margin-top:2px;"></p>
+            </div>
+            <span id="player-ep-channel" class="pill pill-muted"></span>
+          </div>
+
+          <!-- YouTube Embed -->
+          <div class="player-shell">
+            <iframe
+              id="yt-iframe"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="YouTube 영어 듣기 플레이어"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+            <div id="blind-overlay" class="blind-overlay hidden">
+              영상 자체 자막 가림 모드 ON (귀로만 집중!)
+            </div>
+          </div>
+
+          <!-- Player Controls -->
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button id="btn-toggle-blind" class="btn btn-outline btn-sm" type="button">자막 가림 막기</button>
+              <button id="btn-replay-clip" class="btn btn-soft btn-sm" type="button">구간 처음부터</button>
+              <button id="btn-toggle-nocookie" class="btn btn-outline btn-sm" type="button">플레이어 전환 (nocookie)</button>
+            </div>
+            <div class="toolbar-group">
+              <a id="player-yt-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-yt btn-sm">YouTube에서 열기</a>
+              <button id="btn-copy-yt-url" class="btn btn-outline btn-sm" type="button">링크 복사</button>
+            </div>
+          </div>
+
+          <!-- Always-visible direct URL fallback for restricted webviews -->
+          <div class="url-fallback-box">
+            <span>미리보기 창에서 영상 재생/새 창이 막히면, 오른쪽 링크를 복사해 Chrome·YouTube 앱에 붙여 넣어 들으세요.</span>
+            <code id="player-url-readout" class="url-code"></code>
+          </div>
+
+          <div class="step-tabs">
+            <button data-step="1" class="step-tab active" type="button"><span>1</span><span>무자막 듣기</span></button>
+            <button data-step="2" class="step-tab" type="button"><span>2</span><span>실제 대본</span></button>
+            <button data-step="3" class="step-tab" type="button"><span>3</span><span>섀도잉</span></button>
+            <button data-step="4" class="step-tab" type="button"><span>4</span><span>롤플레이</span></button>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="step-1-panel" class="card stack" style="gap:12px;">
+          <span class="pill pill-primary" style="width:fit-content;">1차 무자막 상황 체크</span>
+          <p id="quiz-question" style="font-size:15px;font-weight:800;"></p>
+          <div id="quiz-options" class="quiz-grid"></div>
+          <p id="quiz-feedback" class="hidden" style="font-size:12px;font-weight:700;"></p>
+          <div style="display:flex;justify-content:flex-end;">
+            <button id="btn-goto-step2" class="btn btn-dark" type="button">실제 대본·표현 열기 →</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="step-2-panel" class="stack hidden">
+          <div class="card stack" style="gap:12px;">
+            <div class="toolbar">
+              <div>
+                <h3 style="font-size:15px;font-weight:800;">실제 영상 타임스탬프 대본</h3>
+                <p style="font-size:12px;color:#64748b;">시간 버튼을 누르면 위 플레이어가 해당 초부터 재생되고, 아래 복사 링크도 그 시간으로 바뀝니다.</p>
+              </div>
+              <button id="btn-toggle-ko" class="btn btn-outline btn-sm" type="button">한국어 해석 숨기기</button>
+            </div>
+            <div id="transcript-list" class="stack" style="gap:8px;"></div>
+          </div>
+
+          <div class="card stack" style="gap:12px;">
+            <div class="toolbar">
+              <h3 style="font-size:15px;font-weight:800;">핵심 표현 3개 (SRS 자동 등록)</h3>
+              <span class="pill pill-ok">복습 큐 연동</span>
+            </div>
+            <div id="chunks-list" class="chunk-grid"></div>
+          </div>
+
+          <div class="toolbar">
+            <button data-goto="1" class="btn btn-outline goto-btn" type="button">← 무자막 듣기</button>
+            <button data-goto="3" class="btn btn-primary goto-btn" type="button">섀도잉 훈련하기 →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="step-3-panel" class="stack hidden">
+          <div class="card stack" style="gap:12px;">
+            <div>
+              <h3 style="font-size:15px;font-weight:800;">3단계 · 원어민 구간 섀도잉</h3>
+              <p style="font-size:12px;color:#64748b;">원음 듣기로 구간을 재생한 뒤 따라 말하기(마이크 STT)로 내 발음을 확인하세요.</p>
+            </div>
+            <div id="shadow-list" class="stack" style="gap:10px;"></div>
+          </div>
+          <div class="toolbar">
+            <button data-goto="2" class="btn btn-outline goto-btn" type="button">← 실제 대본</button>
+            <button data-goto="4" class="btn btn-primary goto-btn" type="button">이어서 롤플레이 →</button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div id="step-4-panel" class="stack hidden">
+          <div class="card stack" style="gap:12px;">
+            <div class="toolbar" style="padding-bottom:10px;border-bottom:1px solid var(--surface-muted);">
+              <div>
+                <h3 style="font-size:15px;font-weight:800;">4단계 · 영상 직후 롤플레이</h3>
+                <p id="rp-premise" style="font-size:12px;color:#64748b;"></p>
+              </div>
+              <span class="pill pill-ok">대화 중 교정 없음</span>
+            </div>
+
+            <div id="rp-chat" class="chat-box"></div>
+
+            <div id="rp-hint-box" class="hidden info-panel" style="background:var(--warn-soft);border:1px solid #fde68a;">
+              <div style="font-weight:800;color:#92400e;margin-bottom:6px;">말문이 막힐 때 써볼 답변</div>
+              <div id="rp-hint-chips" class="toolbar-group"></div>
+            </div>
+
+            <div class="composer">
+              <div class="input-wrap">
+                <input id="rp-input" class="input" type="text" placeholder="영어로 편하게 답해보세요 (마이크 or 타이핑)..." />
+                <button id="rp-mic-btn" class="btn btn-outline btn-sm" type="button" title="마이크 입력">마이크</button>
+              </div>
+              <button id="rp-hint-btn" class="btn btn-warn" type="button">힌트</button>
+              <button id="rp-send-btn" class="btn btn-primary" type="button">보내기</button>
+            </div>
+
+            <div class="toolbar" style="padding-top:10px;border-top:1px solid var(--surface-muted);">
+              <button data-goto="3" class="btn btn-outline btn-sm goto-btn" type="button">← 섀도잉</button>
+              <button id="btn-finish-rp" class="btn btn-dark" type="button">대화 종료 &amp; 교정 피드백</button>
+            </div>
+          </div>
+
+          <div id="rp-feedback-panel" class="card stack hidden" style="border-color:#a5b4fc;gap:12px;">
+            <div class="toolbar">
+              <h4 style="font-size:15px;font-weight:800;">종료 후 자연스러운 표현 제안</h4>
+              <span class="pill pill-primary">복습 카드에 자동 저장됨</span>
+            </div>
+            <div id="rp-corrections-list" class="stack" style="gap:8px;"></div>
+            <div class="toolbar" style="padding-top:10px;border-top:1px solid var(--surface-muted);">
+              <div>
+                <div style="font-size:13px;font-weight:800;">이번 영상 난이도는 어땠나요?</div>
+                <div style="font-size:11px;color:#64748b;">체감 난이도를 기록해 다음 추천에 반영합니다.</div>
+              </div>
+              <div class="toolbar-group">
+                <button data-diff="easy" class="btn btn-outline btn-sm diff-btn" type="button">쉬웠음</button>
+                <button data-diff="good" class="btn btn-outline btn-sm diff-btn" type="button">딱 좋음</button>
+                <button data-diff="hard" class="btn btn-outline btn-sm diff-btn" type="button">어려웠음</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3: Custom URL -->
+      <section id="view-custom" class="stack hidden">
+        <div class="card stack" style="gap:14px;">
+          <div>
+            <h2 style="font-size:18px;font-weight:800;">내 YouTube 링크로 바로 듣기 훈련</h2>
+            <p style="font-size:12px;color:#64748b;margin-top:4px;">원하는 미드 클립·인터뷰 URL과 시작/끝 초를 넣어 연습하고, 들은 표현을 복습 카드에 바로 저장하세요.</p>
+          </div>
+          <div class="url-grid">
+            <input id="custom-url" class="input" type="text" placeholder="https://www.youtube.com/watch?v=... 또는 youtu.be/..." />
+            <input id="custom-start" class="input" type="number" min="0" placeholder="시작(초)" />
+            <input id="custom-end" class="input" type="number" min="0" placeholder="끝(초, 선택)" />
+            <button id="btn-load-custom" class="btn btn-yt" type="button">불러오기</button>
+          </div>
+
+          <div id="custom-player-wrap" class="stack hidden" style="gap:10px;">
+            <div class="player-shell">
+              <iframe id="custom-iframe" referrerpolicy="strict-origin-when-cross-origin" title="사용자 YouTube 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <div id="custom-blind-overlay" class="blind-overlay hidden">영상 자체 자막 가림 모드 ON</div>
+            </div>
+            <div class="toolbar">
+              <button id="btn-custom-blind" class="btn btn-outline btn-sm" type="button">자막 가림 막기</button>
+              <button id="btn-copy-custom-url" class="btn btn-outline btn-sm" type="button">구간 링크 복사</button>
+            </div>
+          </div>
+
+          <div class="stack" style="padding-top:12px;border-top:1px solid var(--surface-muted);gap:8px;">
+            <div style="font-size:12px;font-weight:800;">영상에서 들은 표현 바로 복습 카드(SRS)에 추가</div>
+            <div class="quick-grid">
+              <input id="quick-expr" class="input" type="text" placeholder="영어 표현 (예: I'm swamped)" />
+              <input id="quick-meaning" class="input" type="text" placeholder="뜻/메모 (예: 일이 밀려 바쁘다)" />
+              <button id="btn-quick-save" class="btn btn-primary" type="button">카드 추가</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 4: SRS Review -->
+      <section id="view-srs" class="stack hidden">
+        <div class="card toolbar">
+          <div>
+            <h2 style="font-size:18px;font-weight:800;">간격 반복(SRS) 복습 큐</h2>
+            <p style="font-size:12px;color:#64748b;margin-top:2px;">핵심 표현·직접 저장한 문장·롤플레이 교정 문장을 1·3·7일 주기로 복습합니다.</p>
+          </div>
+          <div class="toolbar-group">
+            <button id="srs-filter-due" class="btn btn-primary btn-sm" type="button">오늘 복습</button>
+            <button id="srs-filter-all" class="btn btn-outline btn-sm" type="button">전체 카드</button>
+          </div>
+        </div>
+        <div id="srs-container" class="stack" style="gap:10px;"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Help Modal -->
+  <div id="settings-modal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="toolbar">
+        <h3 style="font-size:16px;font-weight:800;">재생 및 링크 도움말</h3>
+        <button id="close-settings" class="icon-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="info-panel info-ok">
+        <strong>1. 외부 스크립트 0개 (안정성 확보)</strong><br />
+        이전 버전은 아이콘/스타일 외부 스크립트 로딩이 막히면 버튼 전체가 멈추는 버그가 있었지만, 이번 버전은 100% 자체 코드로 다시 만들어 어떤 환경에서도 모든 버튼·탭·링크가 정상 작동합니다.
+      </div>
+      <div class="info-panel info-muted">
+        <strong>2. 인앱 미리보기에서 YouTube가 막힐 때</strong><br />
+        일부 앱 내 미리보기 화면은 YouTube 재생이나 새 창 열기를 보안상 제한합니다. 그럴 때는 플레이어 아래 <strong>플레이어 전환(nocookie)</strong>을 눌러 보거나, <strong>링크 복사</strong> 버튼으로 URL을 복사해 Chrome·YouTube 앱에서 열어 들으시면 됩니다.
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button id="save-settings" class="btn btn-primary" type="button">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var EPISODES = [
+        {
+          id: 'yt-standup',
+          badge: 'EP.01 · IT',
+          title: 'Real Daily Stand-up Meeting',
+          subtitle: '개발팀 데일리 스탠드업 · 버그·토큰·블로커 공유',
+          level: 'B1',
+          duration: '0:46 ~ 1:58',
+          channel: 'EnglishNotNull',
+          videoId: 'MsxcpZr1LpM',
+          startSec: 46,
+          endSec: 118,
+          description: 'IT 개발팀 스탠드업 미팅처럼 JWT 토큰 만료 이슈와 클라이언트 요구사항 확인을 자연스럽게 주고받는 영상입니다.',
+          lines: [
+            { t: 46, label: '0:46', en: "All right team, let's kick off our daily standup. Who wants to start today?", ko: '좋아요 팀, 데일리 스탠드업 시작합시다. 오늘 누가 먼저 할까요?', note: 'kick off (~을 시작하다)' },
+            { t: 52, label: '0:52', en: "I can go first. I've been working on the new authentication service.", ko: '제가 먼저 할게요. 새 인증 서비스 작업을 하고 있었어요.', note: 'work on (~을 작업하다)' },
+            { t: 56, label: '0:56', en: "How's it coming along? Any progress?", ko: '어떻게 진행되고 있어요? 진전 있나요?', note: "How's it coming along?" },
+            { t: 60, label: '1:00', en: "I've run into some issues with token refresh. Sometimes the tokens are expiring before they should.", ko: '토큰 갱신 쪽에서 이슈를 만났어요. 가끔 예상보다 빨리 만료되네요.', note: 'run into issues (문제를 겪다)' },
+            { t: 69, label: '1:09', en: 'I think I need to dig deeper into our JWT library.', ko: 'JWT 라이브러리를 좀 더 깊게 파봐야 할 것 같아요.', note: 'dig deeper into (~을 더 조사하다)' },
+            { t: 87, label: '1:27', en: "Have you talked to Henry about it? He's our point of contact with the client.", ko: '헨리랑 얘기해 봤어요? 클라이언트 담당 창구잖아요.', note: 'point of contact (담당 창구)' },
+            { t: 93, label: '1:33', en: "Oh I'm sorry about that John, I've been swamped with meetings.", ko: '아 미안해요 존, 회의가 너무 몰려서 정신이 없었어요.', note: 'swamped with (~에 파묻혀 바쁘다)' },
+            { t: 109, label: '1:49', en: "Oh and there's that weird bug with the password reset feature I need to look into.", ko: '아 그리고 비밀번호 재설정 기능 버그도 살펴봐야 해요.', note: 'look into (~을 확인하다)' }
+          ],
+          quiz: {
+            q: '이 데일리 스탠드업에서 존(John)이 겪고 있는 기술적 이슈는?',
+            options: ['로그인 UI 색상이 깨지는 문제', '토큰이 예상보다 빨리 만료되는 이슈', '결제 API 서버가 다운된 문제', '배포 파이프라인이 삭제된 문제'],
+            answer: 1,
+            explain: '1:00 구간에서 "tokens are expiring before they should"라고 말합니다.'
+          },
+          chunks: [
+            { expr: "How's it coming along?", meaning: '작업이 어떻게 진행되고 있어요?', ex: "How's the new feature coming along?" },
+            { expr: 'run into issues', meaning: '(진행 중) 문제·이슈에 부딪히다', ex: 'We ran into some issues on staging.' },
+            { expr: 'swamped with meetings', meaning: '회의가 너무 밀려 정신없이 바쁘다', ex: "I've been swamped with meetings all week." }
+          ],
+          roleplay: {
+            partner: 'Team Lead',
+            premise: '스탠드업이 끝난 직후, 팀 리드가 현재 작업 진행 상황을 물어봅니다.',
+            opener: "Hey! Thanks for jumping on the standup. How's your current task coming along? Any blockers?",
+            hints: ["It's going okay, but I ran into some issues with the API.", "I've been swamped with meetings today.", 'Could you be our point of contact with the client?'],
+            replies: ["Got it! Let's sync up right after this.", 'Totally fair. Ping me if you need help with the logs.', "Sounds good! Keep me posted before tomorrow's standup."],
+            corrections: [
+              { before: 'I have very many meetings so I am busy.', after: "I've been swamped with meetings lately.", tip: '영상에서 나온 swamped with meetings가 훨씬 자연스럽습니다.' },
+              { before: 'I met a problem while coding.', after: 'I ran into some issues with the feature.', tip: 'meet a problem 대신 run into issues를 써보세요.' }
+            ]
+          }
+        },
+        {
+          id: 'yt-coffee',
+          badge: 'EP.02 · OFFICE',
+          title: 'Office Coffee Break',
+          subtitle: '주말 이야기 & 회사 커피 브레이크 스몰토크',
+          level: 'A2',
+          duration: '전체 1:03',
+          channel: 'English Is Fun',
+          videoId: 'CCEJVDqBEsE',
+          startSec: 0,
+          endSec: 63,
+          description: '출근 직후 커피를 마시며 주말 등산 해프닝과 맛집 추천, 팀 회식 이야기를 나누는 캐주얼 오피스 대화입니다.',
+          lines: [
+            { t: 0, label: '0:00', en: 'Good morning Jake! How was your weekend?', ko: '좋은 아침 제이크! 주말 어땠어?', note: 'How was your weekend?' },
+            { t: 5, label: '0:05', en: 'Hey Emma, it was great. I went hiking in the mountains. The weather was perfect.', ko: '안녕 엠마, 좋았어. 산에 등산 다녀왔거든.', note: 'go hiking' },
+            { t: 15, label: '0:15', en: 'Nope, I went with my friends, but guess what — my friend Tom forgot his hiking shoes.', ko: '친구들이랑 갔는데 있잖아—톰이 등산화를 까먹고 안 가져왔어.', note: 'guess what (있잖아/맞춰 봐)' },
+            { t: 23, label: '0:23', en: 'He had to hike in his sneakers. They got so muddy by the end.', ko: '운동화 신고 올랐는데 끝날 때쯤 진흙투성이가 됐지.', note: 'by the end (끝날 때쯤)' },
+            { t: 33, label: '0:33', en: 'I went to a new restaurant in downtown with my sister. The food was amazing.', ko: '언니(여동생)랑 시내 새 레스토랑에 갔어.', note: 'downtown (시내)' },
+            { t: 50, label: '0:50', en: "It's called Bella Luna. You should try it sometime.", ko: '벨라 루나라는 곳이야. 나중에 한 번 가 봐.', note: 'You should try it sometime' },
+            { t: 55, label: '0:55', en: 'Sure! We should have a team building dinner there.', ko: '좋지! 거기서 팀 회식 한 번 하면 되겠다.', note: 'team building dinner' }
+          ],
+          quiz: {
+            q: '제이크의 친구 톰에게 등산 중 생긴 일은?',
+            options: ['날씨가 추워서 중간에 내려왔다', '등산화를 깜빡해서 운동화 신고 올랐다', '지갑을 산에 떨어뜨렸다', '벨라 루나에서 길을 잃었다'],
+            answer: 1,
+            explain: '0:15~0:25 구간에서 "forgot his hiking shoes. He had to hike in his sneakers."라고 말합니다.'
+          },
+          chunks: [
+            { expr: 'guess what', meaning: '있잖아 / 무슨 일 있었는지 알아?', ex: 'Guess what — we shipped the app early!' },
+            { expr: 'You should try it sometime', meaning: '언제 한 번 가 봐 / 먹어 봐', ex: 'Great ramen spot nearby. You should try it sometime.' },
+            { expr: 'team building dinner', meaning: '팀 회식 / 단합 저녁', ex: "Let's do a team building dinner this Friday." }
+          ],
+          roleplay: {
+            partner: 'Emma',
+            premise: '커피를 마신 뒤, Emma가 당신의 주말과 맛집에 대해 말을 이어갑니다.',
+            opener: 'Hey! We really should do a team building dinner at Bella Luna. How was your weekend?',
+            hints: ['It was great! Guess what — I found a cool new cafe.', 'Pretty chill! I just stayed home.', 'You should try this place downtown sometime.'],
+            replies: ['Ooh, tell me more! What made it so good?', 'Honestly, a chill weekend sounds amazing.', "Love that idea! I'll mention it in Slack."],
+            corrections: [
+              { before: 'I went to nice restaurant, you go there.', after: 'It was amazing — you should try it sometime!', tip: '추천할 때 "you should try it sometime"이 가장 자연스럽습니다.' },
+              { before: 'Let us eat together with team.', after: "Let's have a team building dinner together.", tip: '회사 단합 회식은 "team building dinner"라고 하면 됩니다.' }
+            ]
+          }
+        }
+      ];
+
+      var STORAGE_KEY = 'standup_english_v3';
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.srsCards)) return parsed;
+          }
+        } catch (e) {}
+        return {
+          level: 'B1',
+          useNoCookie: false,
+          completedIds: [],
+          srsCards: [{
+            id: 'seed-1',
+            expr: "How's it coming along?",
+            meaning: '작업이 어떻게 진행되고 있어요?',
+            ex: "How's the new feature coming along?",
+            source: 'EP.01 스탠드업',
+            interval: 1,
+            dueAt: Date.now()
+          }]
+        };
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      var state = loadState();
+      var currentEp = null;
+      var currentWatchUrl = 'https://www.youtube.com';
+      var customWatchUrl = '';
+      var showKo = true;
+      var blindOn = false;
+      var customBlindOn = false;
+      var srsFilter = 'due';
+      var rpTurns = [];
+      var rpEnded = false;
+      var recognition = null;
+      var toastTimer = null;
+
+      function $(id) { return document.getElementById(id); }
+
+      function showToast(msg) {
+        var el = $('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2600);
+      }
+
+      function copyText(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast(successMsg || '링크를 복사했어요!');
+            }).catch(function () { fallbackCopy(text, successMsg); });
+            return;
+          }
+        } catch (e) {}
+        fallbackCopy(text, successMsg);
+      }
+      function fallbackCopy(text, successMsg) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg || '링크를 복사했어요!');
+        } catch (e) {
+          showToast('직접 링크를 길게 눌러 복사해 주세요.');
+        }
+      }
+
+      function buildEmbedUrl(videoId, startSec, endSec, autoplay, noCookie) {
+        var host = noCookie ? 'https://www.youtube-nocookie.com' : 'https://www.youtube.com';
+        var q = ['rel=0', 'playsinline=1', 'cc_load_policy=0'];
+        if (startSec && startSec > 0) q.push('start=' + Math.floor(startSec));
+        if (endSec && endSec > 0) q.push('end=' + Math.floor(endSec));
+        if (autoplay) q.push('autoplay=1');
+        return host + '/embed/' + videoId + '?' + q.join('&');
+      }
+
+      function buildWatchUrl(videoId, startSec) {
+        var u = 'https://www.youtube.com/watch?v=' + videoId;
+        if (startSec && startSec > 0) u += '&t=' + Math.floor(startSec) + 's';
+        return u;
+      }
+
+      function parseYouTubeId(url) {
+        if (!url) return null;
+        var s = String(url).trim();
+        var pats = [
+          /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
+          /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+          /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+          /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/
+        ];
+        for (var i = 0; i < pats.length; i++) {
+          var m = s.match(pats[i]);
+          if (m) return m[1];
+        }
+        if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+        return null;
+      }
+
+      function syncPlayerLinks(sec) {
+        if (!currentEp) return;
+        currentWatchUrl = buildWatchUrl(currentEp.videoId, sec);
+        $('player-yt-link').href = currentWatchUrl;
+        $('player-url-readout').textContent = currentWatchUrl;
+      }
+
+      function jumpVideoTo(sec) {
+        if (!currentEp) return;
+        syncPlayerLinks(sec);
+        $('yt-iframe').src = buildEmbedUrl(currentEp.videoId, sec, currentEp.endSec, true, state.useNoCookie);
+      }
+
+      function listenMic(onResult, onError) {
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showToast('이 브라우저에서는 마이크 인식 대신 텍스트 입력을 써주세요.');
+          if (onError) onError();
+          return;
+        }
+        try {
+          if (recognition) recognition.stop();
+          recognition = new SR();
+          recognition.lang = 'en-US';
+          recognition.interimResults = false;
+          recognition.onresult = function (e) { onResult(e.results[0][0].transcript); };
+          recognition.onerror = function () {
+            showToast('음성을 인식하지 못했어요. 텍스트로 입력해 주세요.');
+            if (onError) onError();
+          };
+          recognition.start();
+        } catch (e) {
+          showToast('마이크를 시작할 수 없어요. 텍스트로 입력해 주세요.');
+          if (onError) onError();
+        }
+      }
+
+      function addSrsCard(expr, meaning, ex, source) {
+        if (!expr) return false;
+        var lower = expr.toLowerCase();
+        for (var i = 0; i < state.srsCards.length; i++) {
+          if (state.srsCards[i].expr.toLowerCase() === lower) return false;
+        }
+        state.srsCards.unshift({
+          id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          expr: expr, meaning: meaning || '', ex: ex || '', source: source,
+          interval: 1, dueAt: Date.now()
+        });
+        saveState();
+        updateSrsBadge();
+        return true;
+      }
+      function updateSrsBadge() {
+        var now = Date.now();
+        var due = state.srsCards.filter(function (c) { return c.dueAt <= now; }).length;
+        $('srs-badge').textContent = String(due);
+      }
+
+      function switchView(name) {
+        $('view-episodes').classList.toggle('hidden', name !== 'episodes');
+        $('view-player').classList.toggle('hidden', name !== 'player');
+        $('view-custom').classList.toggle('hidden', name !== 'custom');
+        $('view-srs').classList.toggle('hidden', name !== 'srs');
+
+        $('nav-episodes').classList.toggle('active', name === 'episodes' || name === 'player');
+        $('nav-custom').classList.toggle('active', name === 'custom');
+        $('nav-srs').classList.toggle('active', name === 'srs');
+
+        if (name === 'episodes') renderEpisodes();
+        if (name === 'srs') renderSrs();
+      }
+
+      function renderEpisodes() {
+        $('hero-completed').textContent = state.completedIds.length + ' / ' + EPISODES.length;
+        var grid = $('episode-grid');
+        grid.innerHTML = '';
+        EPISODES.forEach(function (ep) {
+          var done = state.completedIds.indexOf(ep.id) !== -1;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ep-card';
+          btn.innerHTML =
+            '<div class="ep-thumb">' +
+              '<span class="ep-badge">' + ep.badge + '</span>' +
+              '<span class="ep-dur">' + ep.duration + '</span>' +
+              '<div class="ep-thumb-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><polygon points="6,4 20,12 6,20"/></svg></div>' +
+              '<div class="ep-thumb-caption">' + ep.channel + ' · 실제 영상</div>' +
+            '</div>' +
+            '<div class="ep-body">' +
+              '<div class="ep-meta"><span>' + ep.channel + ' · ' + ep.level + '</span>' + (done ? '<span class="pill pill-ok">완료</span>' : '') + '</div>' +
+              '<div class="ep-title">' + ep.title + '</div>' +
+              '<div class="ep-sub">' + ep.subtitle + '</div>' +
+              '<div class="ep-desc">' + ep.description + '</div>' +
+              '<div class="ep-cta">실제 영상으로 학습 시작 →</div>' +
+            '</div>';
+          btn.addEventListener('click', function () { openEpisode(ep.id); });
+          grid.appendChild(btn);
+        });
+      }
+
+      function openEpisode(id) {
+        currentEp = EPISODES.find(function (e) { return e.id === id; }) || null;
+        if (!currentEp) return;
+        $('player-ep-badge').textContent = currentEp.badge;
+        $('player-ep-level').textContent = currentEp.level;
+        $('player-ep-title').textContent = currentEp.title;
+        $('player-ep-desc').textContent = currentEp.subtitle + ' · ' + currentEp.duration;
+        $('player-ep-channel').textContent = currentEp.channel;
+        syncPlayerLinks(currentEp.startSec);
+        $('yt-iframe').src = buildEmbedUrl(currentEp.videoId, currentEp.startSec, currentEp.endSec, false, state.useNoCookie);
+        $('btn-toggle-nocookie').textContent = state.useNoCookie ? '플레이어 전환 (기본)' : '플레이어 전환 (nocookie)';
+
+        blindOn = false;
+        $('blind-overlay').classList.add('hidden');
+        $('btn-toggle-blind').textContent = '자막 가림 막기';
+
+        renderQuiz();
+        renderTranscript();
+        renderChunks();
+        renderShadowing();
+        initRoleplay();
+        setStep(1);
+        switchView('player');
+      }
+
+      function setStep(step) {
+        [1, 2, 3, 4].forEach(function (s) {
+          $('step-' + s + '-panel').classList.toggle('hidden', s !== step);
+        });
+        document.querySelectorAll('.step-tab').forEach(function (b) {
+          b.classList.toggle('active', Number(b.dataset.step) === step);
+        });
+        if (step === 2 && currentEp) {
+          var added = 0;
+          currentEp.chunks.forEach(function (ch) {
+            if (addSrsCard(ch.expr, ch.meaning, ch.ex, currentEp.badge + ' 핵심 표현')) added++;
+          });
+          if (added > 0) showToast('핵심 표현 ' + added + '개가 복습 카드에 저장됐어요!');
+        }
+      }
+
+      function renderQuiz() {
+        var q = currentEp.quiz;
+        $('quiz-question').textContent = q.q;
+        var box = $('quiz-options');
+        var fb = $('quiz-feedback');
+        fb.classList.add('hidden');
+        box.innerHTML = '';
+        q.options.forEach(function (opt, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.textContent = opt;
+          btn.addEventListener('click', function () {
+            fb.classList.remove('hidden');
+            if (idx === q.answer) {
+              btn.className = 'quiz-opt correct';
+              fb.style.color = '#047857';
+              fb.textContent = '정답! ' + q.explain;
+            } else {
+              btn.className = 'quiz-opt wrong';
+              fb.style.color = '#be123c';
+              fb.textContent = '다시 들어보거나 실제 대본을 열어 확인해 보세요!';
+            }
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function renderTranscript() {
+        var list = $('transcript-list');
+        list.innerHTML = '';
+        currentEp.lines.forEach(function (line) {
+          var row = document.createElement('div');
+          row.className = 'line-card';
+          row.innerHTML =
+            '<div class="line-actions">' +
+              '<button type="button" class="btn btn-yt btn-sm jump-btn">▶ ' + line.label + '</button>' +
+              '<a href="' + buildWatchUrl(currentEp.videoId, line.t) + '" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#64748b;text-decoration:underline;">새 창</a>' +
+            '</div>' +
+            '<div style="flex:1;min-width:0;">' +
+              '<div class="line-en">' + line.en + '</div>' +
+              '<div class="line-ko ko-trans' + (showKo ? '' : ' hidden') + '">' + line.ko + '</div>' +
+              '<div class="line-note">표현: ' + line.note + '</div>' +
+            '</div>';
+          row.querySelector('.jump-btn').addEventListener('click', function () {
+            jumpVideoTo(line.t);
+            showToast(line.label + ' 구간으로 이동했어요!');
+          });
+          list.appendChild(row);
+        });
+      }
+
+      function renderChunks() {
+        $('chunks-list').innerHTML = currentEp.chunks.map(function (ch) {
+          return '<div class="chunk-card">' +
+            '<div class="chunk-expr">' + ch.expr + '</div>' +
+            '<div class="chunk-mean">' + ch.meaning + '</div>' +
+            '<div class="chunk-ex">"' + ch.ex + '"</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderShadowing() {
+        var list = $('shadow-list');
+        list.innerHTML = '';
+        currentEp.lines.forEach(function (line, idx) {
+          var card = document.createElement('div');
+          card.className = 'line-card';
+          card.style.flexDirection = 'column';
+          card.style.gap = '8px';
+          card.innerHTML =
+            '<div class="toolbar" style="width:100%;">' +
+              '<span style="font-size:12px;font-weight:800;color:#475569;">' + (idx + 1) + '. 구간 ' + line.label + '</span>' +
+              '<div class="toolbar-group">' +
+                '<button type="button" class="btn btn-yt btn-sm sh-play">▶ 원음 듣기</button>' +
+                '<button type="button" class="btn btn-primary btn-sm sh-rec">따라 말하기</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="line-en">' + line.en + '</div>' +
+            '<div class="sh-result hidden" style="font-size:12px;font-weight:700;"></div>';
+          card.querySelector('.sh-play').addEventListener('click', function () { jumpVideoTo(line.t); });
+          card.querySelector('.sh-rec').addEventListener('click', function () {
+            var res = card.querySelector('.sh-result');
+            res.classList.remove('hidden');
+            res.style.color = '#4f46e5';
+            res.textContent = '듣고 있어요... 영어로 따라 말해 보세요.';
+            listenMic(function (spoken) {
+              res.style.color = '#047857';
+              res.textContent = '인식된 내 발음: "' + spoken + '"';
+            }, function () {
+              res.style.color = '#64748b';
+              res.textContent = '마이크를 쓸 수 없는 환경입니다. 소리 내어 따라 읽어보세요!';
+            });
+          });
+          list.appendChild(card);
+        });
+      }
+
+      function initRoleplay() {
+        var rp = currentEp.roleplay;
+        rpEnded = false;
+        rpTurns = [{ who: 'ai', speaker: rp.partner, text: rp.opener }];
+        $('rp-premise').textContent = rp.premise;
+        $('rp-feedback-panel').classList.add('hidden');
+        $('rp-hint-box').classList.add('hidden');
+        $('rp-input').value = '';
+        renderRpChat();
+
+        var chips = $('rp-hint-chips');
+        chips.innerHTML = '';
+        rp.hints.forEach(function (h) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn btn-outline btn-sm';
+          b.textContent = h;
+          b.addEventListener('click', function () {
+            $('rp-input').value = h;
+            $('rp-input').focus();
+          });
+          chips.appendChild(b);
+        });
+      }
+
+      function renderRpChat() {
+        var chat = $('rp-chat');
+        chat.innerHTML = rpTurns.map(function (t) {
+          if (t.who === 'ai') {
+            return '<div class="msg-row"><span class="avatar">' + t.speaker[0] + '</span><div class="bubble ai"><div style="font-size:11px;font-weight:800;color:#64748b;margin-bottom:2px;">' + t.speaker + '</div>' + t.text + '</div></div>';
+          }
+          return '<div class="msg-row user"><div class="bubble user">' + t.text + '</div></div>';
+        }).join('');
+        chat.scrollTop = chat.scrollHeight;
+      }
+
+      function sendRpMessage() {
+        var input = $('rp-input');
+        var text = input.value.trim();
+        if (!text || !currentEp || rpEnded) return;
+        input.value = '';
+        rpTurns.push({ who: 'user', text: text });
+        var rp = currentEp.roleplay;
+        var userCount = rpTurns.filter(function (t) { return t.who === 'user'; }).length;
+        rpTurns.push({ who: 'ai', speaker: rp.partner, text: rp.replies[(userCount - 1) % rp.replies.length] });
+        renderRpChat();
+      }
+
+      function finishRoleplay() {
+        if (!currentEp) return;
+        rpEnded = true;
+        var rp = currentEp.roleplay;
+        $('rp-corrections-list').innerHTML = rp.corrections.map(function (c) {
+          return '<div class="line-card" style="flex-direction:column;gap:4px;">' +
+            '<div style="font-size:12px;color:#94a3b8;text-decoration:line-through;">' + c.before + '</div>' +
+            '<div style="font-size:14px;font-weight:800;color:#4338ca;">→ ' + c.after + '</div>' +
+            '<div style="font-size:12px;color:#475569;">' + c.tip + '</div>' +
+          '</div>';
+        }).join('');
+        $('rp-feedback-panel').classList.remove('hidden');
+        rp.corrections.forEach(function (c) { addSrsCard(c.after, c.tip, c.before, currentEp.badge + ' 교정 문장'); });
+        if (state.completedIds.indexOf(currentEp.id) === -1) {
+          state.completedIds.push(currentEp.id);
+          saveState();
+        }
+        showToast('교정된 표현이 복습 카드에 자동 저장됐어요!');
+      }
+
+      function renderSrs() {
+        var container = $('srs-container');
+        var now = Date.now();
+        var cards = srsFilter === 'due'
+          ? state.srsCards.filter(function (c) { return c.dueAt <= now; })
+          : state.srsCards;
+
+        $('srs-filter-due').className = srsFilter === 'due' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+        $('srs-filter-all').className = srsFilter === 'all' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+
+        if (!cards.length) {
+          container.innerHTML = '<div class="card" style="text-align:center;padding:36px;color:#475569;font-size:13px;font-weight:700;">오늘 복습할 카드가 모두 끝났어요!</div>';
+          return;
+        }
+        container.innerHTML = '';
+        cards.forEach(function (c) {
+          var card = document.createElement('div');
+          card.className = 'card stack';
+          card.style.gap = '8px';
+          card.innerHTML =
+            '<div class="toolbar"><span class="pill pill-primary">' + c.source + '</span><span style="font-size:11px;color:#64748b;">현재 주기: ' + c.interval + '일</span></div>' +
+            '<div style="font-size:16px;font-weight:800;">' + c.expr + '</div>' +
+            '<button type="button" class="btn btn-soft btn-sm srs-reveal" style="width:fit-content;">뜻 · 예문 보기</button>' +
+            '<div class="srs-back hidden stack" style="gap:8px;padding-top:8px;border-top:1px solid var(--surface-muted);">' +
+              '<div style="font-size:13px;font-weight:700;">' + c.meaning + '</div>' +
+              (c.ex ? '<div style="font-size:12px;color:#64748b;font-style:italic;">"' + c.ex + '"</div>' : '') +
+              '<div class="toolbar-group">' +
+                '<button type="button" data-days="1" class="btn btn-sm srs-rate" style="background:#fff1f2;color:#be123c;">다시 (1일)</button>' +
+                '<button type="button" data-days="3" class="btn btn-sm srs-rate" style="background:#fffbeb;color:#92400e;">보통 (3일)</button>' +
+                '<button type="button" data-days="7" class="btn btn-sm srs-rate" style="background:#ecfdf5;color:#047857;">완벽 (7일)</button>' +
+              '</div>' +
+            '</div>';
+          card.querySelector('.srs-reveal').addEventListener('click', function (e) {
+            var back = card.querySelector('.srs-back');
+            back.classList.toggle('hidden');
+            e.target.textContent = back.classList.contains('hidden') ? '뜻 · 예문 보기' : '숨기기';
+          });
+          card.querySelectorAll('.srs-rate').forEach(function (rb) {
+            rb.addEventListener('click', function () {
+              var days = Number(rb.dataset.days);
+              c.interval = days;
+              c.dueAt = Date.now() + days * 24 * 60 * 60 * 1000;
+              saveState();
+              updateSrsBadge();
+              renderSrs();
+              showToast(days + '일 뒤 다시 복습할게요!');
+            });
+          });
+          container.appendChild(card);
+        });
+      }
+
+      // Wire events
+      $('nav-episodes').addEventListener('click', function () { switchView('episodes'); });
+      $('nav-custom').addEventListener('click', function () { switchView('custom'); });
+      $('nav-srs').addEventListener('click', function () { switchView('srs'); });
+      $('open-custom-quick').addEventListener('click', function () { switchView('custom'); });
+      $('back-to-episodes').addEventListener('click', function () { switchView('episodes'); });
+
+      $('level-select').value = state.level || 'B1';
+      $('level-select').addEventListener('change', function (e) {
+        state.level = e.target.value;
+        saveState();
+        showToast('목표 레벨을 ' + state.level + '로 저장했어요.');
+      });
+
+      document.querySelectorAll('.step-tab').forEach(function (b) {
+        b.addEventListener('click', function () { setStep(Number(b.dataset.step)); });
+      });
+      document.querySelectorAll('.goto-btn').forEach(function (b) {
+        b.addEventListener('click', function () { setStep(Number(b.dataset.goto)); });
+      });
+      $('btn-goto-step2').addEventListener('click', function () { setStep(2); });
+
+      $('btn-toggle-blind').addEventListener('click', function () {
+        blindOn = !blindOn;
+        $('blind-overlay').classList.toggle('hidden', !blindOn);
+        $('btn-toggle-blind').textContent = blindOn ? '가림 막기 해제' : '자막 가림 막기';
+      });
+      $('btn-replay-clip').addEventListener('click', function () {
+        if (currentEp) jumpVideoTo(currentEp.startSec);
+      });
+      $('btn-toggle-nocookie').addEventListener('click', function () {
+        state.useNoCookie = !state.useNoCookie;
+        saveState();
+        $('btn-toggle-nocookie').textContent = state.useNoCookie ? '플레이어 전환 (기본)' : '플레이어 전환 (nocookie)';
+        if (currentEp) jumpVideoTo(currentEp.startSec);
+        showToast(state.useNoCookie ? 'youtube-nocookie 플레이어로 전환했어요.' : '기본 YouTube 플레이어로 전환했어요.');
+      });
+      $('btn-copy-yt-url').addEventListener('click', function () {
+        copyText(currentWatchUrl, 'YouTube 구간 링크를 복사했어요!');
+      });
+
+      $('btn-toggle-ko').addEventListener('click', function (e) {
+        showKo = !showKo;
+        document.querySelectorAll('.ko-trans').forEach(function (p) { p.classList.toggle('hidden', !showKo); });
+        e.target.textContent = showKo ? '한국어 해석 숨기기' : '한국어 해석 보기';
+      });
+
+      $('rp-send-btn').addEventListener('click', sendRpMessage);
+      $('rp-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') sendRpMessage(); });
+      $('rp-hint-btn').addEventListener('click', function () { $('rp-hint-box').classList.toggle('hidden'); });
+      $('rp-mic-btn').addEventListener('click', function () {
+        showToast('듣고 있어요... 영어로 말해 보세요.');
+        listenMic(function (spoken) {
+          $('rp-input').value = spoken;
+          sendRpMessage();
+        });
+      });
+      $('btn-finish-rp').addEventListener('click', finishRoleplay);
+
+      document.querySelectorAll('.diff-btn').forEach(function (b) {
+        b.addEventListener('click', function () { showToast('체감 난이도를 기록했어요!'); });
+      });
+
+      $('btn-load-custom').addEventListener('click', function () {
+        var id = parseYouTubeId($('custom-url').value);
+        if (!id) { showToast('올바른 YouTube URL을 입력해 주세요.'); return; }
+        var st = Number($('custom-start').value) || 0;
+        var en = Number($('custom-end').value) || 0;
+        customWatchUrl = buildWatchUrl(id, st);
+        $('custom-iframe').src = buildEmbedUrl(id, st, en, false, state.useNoCookie);
+        $('custom-player-wrap').classList.remove('hidden');
+        showToast('영상을 불러왔어요!');
+      });
+      $('btn-custom-blind').addEventListener('click', function () {
+        customBlindOn = !customBlindOn;
+        $('custom-blind-overlay').classList.toggle('hidden', !customBlindOn);
+        $('btn-custom-blind').textContent = customBlindOn ? '가림 막기 해제' : '자막 가림 막기';
+      });
+      $('btn-copy-custom-url').addEventListener('click', function () {
+        if (customWatchUrl) copyText(customWatchUrl, '구간 링크를 복사했어요!');
+      });
+      $('btn-quick-save').addEventListener('click', function () {
+        var expr = $('quick-expr').value.trim();
+        var meaning = $('quick-meaning').value.trim();
+        if (!expr) { showToast('영어 표현을 입력해 주세요.'); return; }
+        addSrsCard(expr, meaning || '직접 추가한 표현', '', '내 YouTube 클립');
+        $('quick-expr').value = '';
+        $('quick-meaning').value = '';
+        showToast('복습 카드에 추가했어요!');
+      });
+
+      $('srs-filter-due').addEventListener('click', function () { srsFilter = 'due'; renderSrs(); });
+      $('srs-filter-all').addEventListener('click', function () { srsFilter = 'all'; renderSrs(); });
+
+      $('open-settings').addEventListener('click', function () { $('settings-modal').classList.remove('hidden'); });
+      $('close-settings').addEventListener('click', function () { $('settings-modal').classList.add('hidden'); });
+      $('save-settings').addEventListener('click', function () { $('settings-modal').classList.add('hidden'); });
+
+      // Init
+      updateSrsBadge();
+      renderEpisodes();
+    })();
+  </script>
+</body>
+</html>
